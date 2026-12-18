@@ -2,7 +2,7 @@
 /**
  * Plugin Name: KaliTut Tools
  * Description: Lightweight, local-only interactive troubleshooting resources for KaliTut.
- * Version: 0.1.5
+ * Version: 0.1.6
  * Author: KaliTut
  * Requires PHP: 8.0
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
 if (!defined('ABSPATH')) { exit; }
 add_shortcode('kalitut_apt_diagnostic', function () {
     $base = plugin_dir_url(__FILE__);
-    wp_enqueue_style('kalitut-tools', $base . 'assets/tools.css', [], '0.1.5');
+    wp_enqueue_style('kalitut-tools', $base . 'assets/tools.css', [], '0.1.6');
     wp_enqueue_script('kalitut-apt-core', $base . 'assets/apt-core.js', [], '0.1.3', true);
     wp_enqueue_script('kalitut-apt-ui', $base . 'assets/apt-ui.js', ['kalitut-apt-core'], '0.1.3', true);
     $id = wp_unique_id('kt-apt-');
@@ -30,7 +30,7 @@ add_shortcode('kalitut_apt_diagnostic', function () {
 });
 add_shortcode('kalitut_cidr_calculator', function () {
     $base = plugin_dir_url(__FILE__);
-    wp_enqueue_style('kalitut-tools', $base . 'assets/tools.css', [], '0.1.5');
+    wp_enqueue_style('kalitut-tools', $base . 'assets/tools.css', [], '0.1.6');
     wp_enqueue_script('kalitut-cidr-core', $base . 'assets/cidr-core.js', [], '0.1.3', true);
     wp_enqueue_script('kalitut-cidr-ui', $base . 'assets/cidr-ui.js', ['kalitut-cidr-core'], '0.1.3', true);
     $id = wp_unique_id('kt-cidr-');
@@ -48,7 +48,7 @@ add_shortcode('kalitut_pi_pinout', function () {
     $pins = json_decode(file_get_contents(__DIR__ . '/assets/pinout.json'), true);
     if (!is_array($pins) || count($pins) !== 40) return '<p>Pinout currently unavailable.</p>';
     $base = plugin_dir_url(__FILE__);
-    wp_enqueue_style('kalitut-tools', $base . 'assets/tools.css', [], '0.1.5');
+    wp_enqueue_style('kalitut-tools', $base . 'assets/tools.css', [], '0.1.6');
     wp_enqueue_script('kalitut-pinout', $base . 'assets/pinout-ui.js', [], '0.1.3', true);
     $id = wp_unique_id('kt-pi-');
     ob_start(); ?>
@@ -75,7 +75,7 @@ add_shortcode('kalitut_wifi_directory', function () {
     $data = is_readable($path) ? json_decode(file_get_contents($path), true) : null;
     if (!is_array($data) || !isset($data['records']) || !is_array($data['records'])) return '<p>Wi-Fi reference currently unavailable.</p>';
     $base = plugin_dir_url(__FILE__);
-    wp_enqueue_style('kalitut-tools', $base . 'assets/tools.css', [], '0.1.5');
+    wp_enqueue_style('kalitut-tools', $base . 'assets/tools.css', [], '0.1.6');
     wp_enqueue_script('kalitut-wifi', $base . 'assets/wifi-ui.js', [], '0.1.3', true);
     $id = wp_unique_id('kt-wifi-');
     ob_start(); ?>
@@ -101,3 +101,5 @@ add_shortcode('kalitut_wifi_directory', function () {
     </section>
     <?php return ob_get_clean();
 });
+
+add_action('wp_enqueue_scripts', function () { if (is_page('tools')) wp_enqueue_style('kalitut-tools', plugin_dir_url(__FILE__) . 'assets/tools.css', [], '0.1.6'); });
