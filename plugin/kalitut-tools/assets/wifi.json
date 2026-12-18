@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "dataset_version": "0.2.0",
+  "reviewed": "2026-12-18",
+  "records": [
+    {
+      "id": "alfa-awus036h",
+      "brand": "ALFA",
+      "model": "AWUS036H",
+      "revision": null,
+      "chipset": "RTL8187L",
+      "usb_id": "0bda:8187",
+      "band": "2.4",
+      "driver": "rtl8187",
+      "notes": "Legacy 802.11g model; manufacturer lists it as end-of-life.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.alfa.com.tw/Support/Compat/"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.alfa.com.tw/products/awus036h"
+        },
+        {
+          "type": "kernel",
+          "url": "https://wireless.docs.kernel.org/en/latest/en/users/drivers/rtl8187.html"
+        }
+      ]
+    },
+    {
+      "id": "alfa-awus036nha",
+      "brand": "ALFA",
+      "model": "AWUS036NHA",
+      "revision": null,
+      "chipset": "AR9271",
+      "usb_id": "0cf3:9271",
+      "band": "2.4",
+      "driver": "ath9k_htc",
+      "notes": "Legacy 802.11n model; firmware may be required.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.alfa.com.tw/Support/Compat/"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.alfa.com.tw/products/awus036nha"
+        },
+        {
+          "type": "kernel",
+          "url": "https://wireless.docs.kernel.org/en/latest/en/users/drivers/ath9k_htc.html"
+        }
+      ]
+    },
+    {
+      "id": "alfa-awus036acm",
+      "brand": "ALFA",
+      "model": "AWUS036ACM",
+      "revision": null,
+      "chipset": "MT7612U",
+      "usb_id": "0e8d:7612",
+      "band": "dual",
+      "driver": "mt76x2u",
+      "notes": "Upstream source explicitly identifies this adapter.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.alfa.com.tw/Support/Compat/"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.alfa.com.tw/products/awus036acm"
+        },
+        {
+          "type": "kernel",
+          "url": "https://github.com/torvalds/linux/blob/master/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c"
+        }
+      ]
+    },
+    {
+      "id": "alfa-awus036achm",
+      "brand": "ALFA",
+      "model": "AWUS036ACHM",
+      "revision": null,
+      "chipset": "MT7610U",
+      "usb_id": "0e8d:7610",
+      "band": "dual",
+      "driver": "mt76x0u",
+      "notes": "Different chipset from AWUS036ACH.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.alfa.com.tw/Support/Compat/"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.alfa.com.tw/products/awus036achm"
+        },
+        {
+          "type": "kernel",
+          "url": "https://github.com/torvalds/linux/blob/master/drivers/net/wireless/mediatek/mt76/mt76x0/Kconfig"
+        }
+      ]
+    },
+    {
+      "id": "alfa-awus036ach",
+      "brand": "ALFA",
+      "model": "AWUS036ACH",
+      "revision": null,
+      "chipset": "RTL8812AU",
+      "usb_id": "0bda:8812",
+      "band": "dual",
+      "driver": "rtw88 (8812AU)",
+      "notes": "Upstream USB ID present; availability depends on installed kernel and firmware.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.alfa.com.tw/Support/Compat/"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.alfa.com.tw/products/awus036ach"
+        },
+        {
+          "type": "kernel",
+          "url": "https://github.com/torvalds/linux/blob/master/drivers/net/wireless/realtek/rtw88/rtw8812au.c"
+        }
+      ]
+    },
+    {
+      "id": "alfa-awus036ac",
+      "brand": "ALFA",
+      "model": "AWUS036AC",
+      "revision": null,
+      "chipset": "RTL8812AU",
+      "usb_id": "0bda:8812",
+      "band": "dual",
+      "driver": "rtw88 (8812AU)",
+      "notes": "Different chipset from AWUS036ACM; same USB ID as AWUS036ACH.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.alfa.com.tw/Support/Compat/"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.alfa.com.tw/products/awus036ac"
+        },
+        {
+          "type": "kernel",
+          "url": "https://github.com/torvalds/linux/blob/master/drivers/net/wireless/realtek/rtw88/rtw8812au.c"
+        }
+      ]
+    },
+    {
+      "id": "alfa-awus1900",
+      "brand": "ALFA",
+      "model": "AWUS1900",
+      "revision": null,
+      "chipset": "RTL8814AU",
+      "usb_id": "0bda:8813",
+      "band": "dual",
+      "driver": "rtw88 (8814AU)",
+      "notes": "Upstream driver configuration exists; exact installed kernel support not verified.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.alfa.com.tw/Support/Compat/"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.alfa.com.tw/products/awus1900"
+        },
+        {
+          "type": "kernel",
+          "url": "https://github.com/torvalds/linux/blob/master/drivers/net/wireless/realtek/rtw88/Kconfig"
+        }
+      ]
+    },
+    {
+      "id": "alfa-awus036nh",
+      "brand": "ALFA",
+      "model": "AWUS036NH",
+      "revision": null,
+      "chipset": "RT3070",
+      "usb_id": "148f:3070",
+      "band": "2.4",
+      "driver": "rt2800usb",
+      "notes": "Legacy model; do not confuse with AWUS036NHA.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "manufacturer",
+          "url": "https://docs.alfa.com.tw/Support/Compat/"
+        },
+        {
+          "type": "manufacturer",
+          "url": "https://www.alfa.com.tw/products/awus036nh"
+        },
+        {
+          "type": "kernel",
+          "url": "https://github.com/torvalds/linux/blob/master/drivers/net/wireless/ralink/rt2x00/Kconfig"
+        }
+      ]
+    },
+    {
+      "id": "tp-link-wn722n-v1",
+      "brand": "TP-Link",
+      "model": "TL-WN722N",
+      "revision": "v1.x",
+      "chipset": "AR9271",
+      "usb_id": "0cf3:9271",
+      "band": "2.4",
+      "driver": "ath9k_htc",
+      "notes": "Revision v1 only; v2 and v3 use different silicon.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "kernel",
+          "url": "https://wireless.docs.kernel.org/en/latest/en/users/drivers/ath9k_htc/devices.html"
+        }
+      ]
+    },
+    {
+      "id": "tp-link-wn722n-v2",
+      "brand": "TP-Link",
+      "model": "TL-WN722N",
+      "revision": "v2",
+      "chipset": "RTL8188EUS",
+      "usb_id": "2357:010c",
+      "band": "2.4",
+      "driver": "rtl8xxxu",
+      "notes": "Revision evidence from hardware reference and historical kernel patch; current driver binding depends on kernel build.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.tp-link.com/ae/support/download/tl-wn722n/v2/"
+        },
+        {
+          "type": "hardware reference",
+          "url": "https://deviwiki.com/wiki/TP-LINK_TL-WN722N_v2"
+        },
+        {
+          "type": "kernel",
+          "url": "https://git.zx2c4.com/linux-rng/tree/drivers/net/wireless/realtek/rtl8xxxu/core.c?h=linus%2Fmaster&id=b85966adbf5de0668a815c6e3527f87e0c387fb4"
+        }
+      ]
+    },
+    {
+      "id": "tp-link-wn722n-v3",
+      "brand": "TP-Link",
+      "model": "TL-WN722N",
+      "revision": "v3",
+      "chipset": "RTL8188EUS",
+      "usb_id": "2357:010c",
+      "band": "2.4",
+      "driver": "rtl8xxxu",
+      "notes": "USB ID shared with v2; revision must be read from physical label.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.tp-link.com/us/support/download/tl-wn722n/v3/"
+        },
+        {
+          "type": "hardware reference",
+          "url": "https://deviwiki.com/wiki/TP-LINK_TL-WN722N_v3"
+        },
+        {
+          "type": "kernel",
+          "url": "https://git.zx2c4.com/linux-rng/tree/drivers/net/wireless/realtek/rtl8xxxu/core.c?h=linus%2Fmaster&id=b85966adbf5de0668a815c6e3527f87e0c387fb4"
+        }
+      ]
+    },
+    {
+      "id": "tp-link-wn422g-v2",
+      "brand": "TP-Link",
+      "model": "TL-WN422G",
+      "revision": "v2",
+      "chipset": "AR9271",
+      "usb_id": "0cf3:1006",
+      "band": "2.4",
+      "driver": "ath9k_htc",
+      "notes": "Only the documented v2 revision is covered.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "kernel",
+          "url": "https://wireless.docs.kernel.org/en/latest/en/users/drivers/ath9k_htc/devices.html"
+        }
+      ]
+    },
+    {
+      "id": "tp-link-wn322g-v3",
+      "brand": "TP-Link",
+      "model": "TL-WN322G",
+      "revision": "v3",
+      "chipset": "AR9271",
+      "usb_id": "0cf3:1006",
+      "band": "2.4",
+      "driver": "ath9k_htc",
+      "notes": "USB ID shared with other Atheros-based adapters.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "kernel",
+          "url": "https://wireless.docs.kernel.org/en/latest/en/users/drivers/ath9k_htc/devices.html"
+        }
+      ]
+    },
+    {
+      "id": "d-link-dwa126",
+      "brand": "D-Link",
+      "model": "DWA-126",
+      "revision": null,
+      "chipset": "AR9271",
+      "usb_id": "07d1:3a10",
+      "band": "2.4",
+      "driver": "ath9k_htc",
+      "notes": "Upstream device table identifies this model; revision not established.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "kernel",
+          "url": "https://wireless.docs.kernel.org/en/latest/en/users/drivers/ath9k_htc/devices.html"
+        }
+      ]
+    },
+    {
+      "id": "netgear-wna1100",
+      "brand": "NETGEAR",
+      "model": "WNA1100",
+      "revision": null,
+      "chipset": "AR9271",
+      "usb_id": "0846:9030",
+      "band": "2.4",
+      "driver": "ath9k_htc",
+      "notes": "Upstream device table identifies this model; revision not established.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "kernel",
+          "url": "https://wireless.docs.kernel.org/en/latest/en/users/drivers/ath9k_htc/devices.html"
+        }
+      ]
+    },
+    {
+      "id": "netgear-a6210",
+      "brand": "NETGEAR",
+      "model": "A6210",
+      "revision": null,
+      "chipset": "MT7612U family",
+      "usb_id": "0846:9053",
+      "band": "dual",
+      "driver": "mt76x2u",
+      "notes": "Upstream driver table names this USB ID; exact hardware revision not established.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.netgear.com/support/product/a6210"
+        },
+        {
+          "type": "kernel",
+          "url": "https://github.com/torvalds/linux/blob/master/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c"
+        }
+      ]
+    },
+    {
+      "id": "asus-usbac51",
+      "brand": "ASUS",
+      "model": "USB-AC51",
+      "revision": null,
+      "chipset": "MT7610U family",
+      "usb_id": "0b05:17d1",
+      "band": "dual",
+      "driver": "mt76x0u",
+      "notes": "Manufacturer documents dual-band operation; kernel source identifies device ID.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "manufacturer",
+          "url": "https://www.asus.com/networking-iot-servers/wireless-adapters/all-series/usbac51/"
+        },
+        {
+          "type": "kernel",
+          "url": "https://github.com/torvalds/linux/blob/master/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c"
+        }
+      ]
+    },
+    {
+      "id": "linksys-ae6000",
+      "brand": "Linksys",
+      "model": "AE6000",
+      "revision": null,
+      "chipset": "MT7610U family",
+      "usb_id": "13b1:003e",
+      "band": "dual",
+      "driver": "mt76x0u",
+      "notes": "Driver-family identification from upstream device table; exact silicon revision not established.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "kernel",
+          "url": "https://github.com/torvalds/linux/blob/master/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c"
+        }
+      ]
+    },
+    {
+      "id": "d-link-dwa171-b1",
+      "brand": "D-Link",
+      "model": "DWA-171",
+      "revision": "B1",
+      "chipset": "MT7610U family",
+      "usb_id": "2001:3d02",
+      "band": "dual",
+      "driver": "mt76x0u",
+      "notes": "Upstream identifies revision B1 specifically; other revisions are not covered.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "kernel",
+          "url": "https://github.com/torvalds/linux/blob/master/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c"
+        }
+      ]
+    },
+    {
+      "id": "netgear-wnda3100-v3",
+      "brand": "NETGEAR",
+      "model": "WNDA3100",
+      "revision": "v3",
+      "chipset": "MT7612U family",
+      "usb_id": "0846:9014",
+      "band": "dual",
+      "driver": "mt76x2u",
+      "notes": "Upstream identifies v3 specifically; do not extrapolate to earlier revisions.",
+      "evidence": "documented",
+      "hardware_test": null,
+      "sources": [
+        {
+          "type": "kernel",
+          "url": "https://github.com/torvalds/linux/blob/master/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c"
+        }
+      ]
+    }
+  ]
+}
