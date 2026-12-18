@@ -1,7 +1,7 @@
 name: Qualify plugin
 on: [push, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
 jobs:
   qualify:
     runs-on: ubuntu-latest
@@ -33,3 +33,12 @@ jobs:
         with:
           name: kalitut-tools-0.1.6-candidate
           path: kalitut-tools-0.1.6.zip
+      - name: Publish permanent release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.1.6 >/dev/null 2>&1; then
+            echo "Release already exists; preserving immutable asset."
+          else
+            gh release create v0.1.6 kalitut-tools-0.1.6.zip --target "$GITHUB_SHA" --title "KaliTut Tools v0.1.6" --notes "Qualified WordPress plugin with four interactive tools, compact interface, documented datasets and bundled licenses. Hardware records are source-based, not KaliTut lab-tested."
+          fi
