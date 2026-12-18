@@ -1,0 +1,242 @@
+[
+  {
+    "pin": 1,
+    "name": "3.3V",
+    "function": "Power rail",
+    "category": "power"
+  },
+  {
+    "pin": 2,
+    "name": "5V",
+    "function": "Power rail",
+    "category": "power"
+  },
+  {
+    "pin": 3,
+    "name": "GPIO2",
+    "function": "I2C SDA",
+    "category": "gpio"
+  },
+  {
+    "pin": 4,
+    "name": "5V",
+    "function": "Power rail",
+    "category": "power"
+  },
+  {
+    "pin": 5,
+    "name": "GPIO3",
+    "function": "I2C SCL",
+    "category": "gpio"
+  },
+  {
+    "pin": 6,
+    "name": "GND",
+    "function": "Ground reference",
+    "category": "ground"
+  },
+  {
+    "pin": 7,
+    "name": "GPIO4",
+    "function": "General-purpose digital I/O",
+    "category": "gpio"
+  },
+  {
+    "pin": 8,
+    "name": "GPIO14",
+    "function": "UART TX",
+    "category": "gpio"
+  },
+  {
+    "pin": 9,
+    "name": "GND",
+    "function": "Ground reference",
+    "category": "ground"
+  },
+  {
+    "pin": 10,
+    "name": "GPIO15",
+    "function": "UART RX",
+    "category": "gpio"
+  },
+  {
+    "pin": 11,
+    "name": "GPIO17",
+    "function": "General-purpose digital I/O",
+    "category": "gpio"
+  },
+  {
+    "pin": 12,
+    "name": "GPIO18",
+    "function": "PWM / PCM CLK",
+    "category": "gpio"
+  },
+  {
+    "pin": 13,
+    "name": "GPIO27",
+    "function": "General-purpose digital I/O",
+    "category": "gpio"
+  },
+  {
+    "pin": 14,
+    "name": "GND",
+    "function": "Ground reference",
+    "category": "ground"
+  },
+  {
+    "pin": 15,
+    "name": "GPIO22",
+    "function": "General-purpose digital I/O",
+    "category": "gpio"
+  },
+  {
+    "pin": 16,
+    "name": "GPIO23",
+    "function": "General-purpose digital I/O",
+    "category": "gpio"
+  },
+  {
+    "pin": 17,
+    "name": "3.3V",
+    "function": "Power rail",
+    "category": "power"
+  },
+  {
+    "pin": 18,
+    "name": "GPIO24",
+    "function": "General-purpose digital I/O",
+    "category": "gpio"
+  },
+  {
+    "pin": 19,
+    "name": "GPIO10",
+    "function": "SPI MOSI",
+    "category": "gpio"
+  },
+  {
+    "pin": 20,
+    "name": "GND",
+    "function": "Ground reference",
+    "category": "ground"
+  },
+  {
+    "pin": 21,
+    "name": "GPIO9",
+    "function": "SPI MISO",
+    "category": "gpio"
+  },
+  {
+    "pin": 22,
+    "name": "GPIO25",
+    "function": "General-purpose digital I/O",
+    "category": "gpio"
+  },
+  {
+    "pin": 23,
+    "name": "GPIO11",
+    "function": "SPI SCLK",
+    "category": "gpio"
+  },
+  {
+    "pin": 24,
+    "name": "GPIO8",
+    "function": "SPI CE0",
+    "category": "gpio"
+  },
+  {
+    "pin": 25,
+    "name": "GND",
+    "function": "Ground reference",
+    "category": "ground"
+  },
+  {
+    "pin": 26,
+    "name": "GPIO7",
+    "function": "SPI CE1",
+    "category": "gpio"
+  },
+  {
+    "pin": 27,
+    "name": "GPIO0",
+    "function": "ID_SD",
+    "category": "reserved"
+  },
+  {
+    "pin": 28,
+    "name": "GPIO1",
+    "function": "ID_SC",
+    "category": "reserved"
+  },
+  {
+    "pin": 29,
+    "name": "GPIO5",
+    "function": "General-purpose digital I/O",
+    "category": "gpio"
+  },
+  {
+    "pin": 30,
+    "name": "GND",
+    "function": "Ground reference",
+    "category": "ground"
+  },
+  {
+    "pin": 31,
+    "name": "GPIO6",
+    "function": "General-purpose digital I/O",
+    "category": "gpio"
+  },
+  {
+    "pin": 32,
+    "name": "GPIO12",
+    "function": "PWM",
+    "category": "gpio"
+  },
+  {
+    "pin": 33,
+    "name": "GPIO13",
+    "function": "PWM",
+    "category": "gpio"
+  },
+  {
+    "pin": 34,
+    "name": "GND",
+    "function": "Ground reference",
+    "category": "ground"
+  },
+  {
+    "pin": 35,
+    "name": "GPIO19",
+    "function": "PWM / PCM FS",
+    "category": "gpio"
+  },
+  {
+    "pin": 36,
+    "name": "GPIO16",
+    "function": "General-purpose digital I/O",
+    "category": "gpio"
+  },
+  {
+    "pin": 37,
+    "name": "GPIO26",
+    "function": "General-purpose digital I/O",
+    "category": "gpio"
+  },
+  {
+    "pin": 38,
+    "name": "GPIO20",
+    "function": "PCM DIN",
+    "category": "gpio"
+  },
+  {
+    "pin": 39,
+    "name": "GND",
+    "function": "Ground reference",
+    "category": "ground"
+  },
+  {
+    "pin": 40,
+    "name": "GPIO21",
+    "function": "PCM DOUT",
+    "category": "gpio"
+  }
+]
