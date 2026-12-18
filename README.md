@@ -15,4 +15,4 @@ Report corrections through repository issues, preferably with primary-source doc
 
 ## Release status
 
-Wi-Fi dataset 0.2.0 and the 40-pin GPIO reference are available in [JSON and CSV formats](data/). See [sources](SOURCES.md) and [dataset licensing](DATA-LICENSE.md). No downloadable plugin release is published yet.
+Wi-Fi dataset 0.2.0 and the 40-pin GPIO reference are available in [JSON and CSV formats](data/). See [sources](SOURCES.md) and [dataset licensing](DATA-LICENSE.md). The [WordPress plugin source snapshot v0.1.5](plugin/kalitut-tools/) is available under GPL-2.0-or-later for original code. Standalone installation testing and a packaged release remain pending.
