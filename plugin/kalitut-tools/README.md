@@ -7,7 +7,7 @@ Requires WordPress and PHP 8.0 or newer. Copy the kalitut-tools directory into w
 - `[kalitut_pi_pinout]`
 - `[kalitut_wifi_directory]`
 
-Original code: GPL-2.0-or-later (https://www.gnu.org/licenses/gpl-2.0.html). See ../../DATA-LICENSE.md for separate dataset terms and ../../SOURCES.md for provenance. Third-party rights are excluded from the dataset grant.
+Original code: GPL-2.0-or-later (https://www.gnu.org/licenses/gpl-2.0.html). See DATA-LICENSE.md for separate dataset terms and SOURCES.md for provenance. Third-party rights are excluded from the dataset grant.
 
 The plugin processes tool inputs locally; other site scripts may behave differently. Remove sensitive data before entering logs. Wi-Fi records are documentation-based, not hardware tests. GPIO signals are 3.3 V only; disconnect power before wiring.
 
