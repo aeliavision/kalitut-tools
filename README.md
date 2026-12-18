@@ -1,2 +1,18 @@
-# kalitut-tools
-Free Linux troubleshooting tools, Raspberry Pi GPIO references, networking calculators and Wi-Fi hardware compatibility datasets by KaliTut.
+# KaliTut Tools
+
+Official companion repository for the [KaliTut tools hub](https://kalitut.com/tools/).
+
+## Free online tools
+
+- [Kali Linux APT error diagnostic](https://kalitut.com/kali-linux-apt-error-diagnostic/) — troubleshooting guidance; remove sensitive information from diagnostic inputs.
+- [Subnet CIDR calculator](https://kalitut.com/subnet-cidr-calculator/) — IPv4 subnet calculations, including /31 and /32.
+- [Raspberry Pi GPIO pinout explorer](https://kalitut.com/raspberry-pi-gpio-pinout-explorer/) — 40-pin reference; observe voltage and electrical safety limits.
+- [Linux Wi-Fi adapter compatibility database](https://kalitut.com/linux-wifi-adapter-compatibility-database/) — initial 20 documentation-based records. These are not independent hardware tests or guarantees of monitor-mode support.
+
+## Contributions
+
+Report corrections through repository issues, preferably with primary-source documentation. Do not include credentials, personal information or private diagnostic logs.
+
+## Release status
+
+Dataset exports and source packages are pending provenance and licensing review. No downloadable plugin release is published yet.
