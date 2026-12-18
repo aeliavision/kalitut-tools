@@ -6,7 +6,7 @@ jobs:
   qualify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Syntax and regression tests
         run: |
           php -l plugin/kalitut-tools/kalitut-tools.php
@@ -19,9 +19,9 @@ jobs:
           docker run -d --name kt-wp --network kt-test -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:php8.3-apache
           for i in $(seq 1 60); do docker exec kt-wp test -f /var/www/html/wp-settings.php && docker exec kt-db mariadb-admin ping -ptest-only --silent && break; sleep 2; done
           docker cp plugin/kalitut-tools kt-wp:/var/www/html/wp-content/plugins/
-          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli core install --url=http://kt-wp --title=Test --admin_user=admin --admin_password=test-only-password --admin_email=test@example.invalid --skip-email
-          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli plugin activate kalitut-tools
-          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli eval 'foreach (["kalitut_apt_diagnostic","kalitut_cidr_calculator","kalitut_pi_pinout","kalitut_wifi_directory"] as $s) { if (!shortcode_exists($s) || do_shortcode("[".$s."]")==="[".$s."]") exit(1); echo $s." OK\n"; }'
+          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp core install --url=http://kt-wp --title=Test --admin_user=admin --admin_password=test-only-password --admin_email=test@example.invalid --skip-email
+          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp plugin activate kalitut-tools
+          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp eval 'foreach (["kalitut_apt_diagnostic","kalitut_cidr_calculator","kalitut_pi_pinout","kalitut_wifi_directory"] as $s) { if (!shortcode_exists($s) || do_shortcode("[".$s."]")==="[".$s."]") exit(1); echo $s." OK\n"; }'
       - name: Package candidate
         run: |
           cp /usr/share/common-licenses/GPL-2 plugin/kalitut-tools/COPYING
@@ -29,7 +29,7 @@ jobs:
           cd plugin
           zip -r ../kalitut-tools-0.1.6.zip kalitut-tools
           unzip -t ../kalitut-tools-0.1.6.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: kalitut-tools-0.1.6-candidate
           path: kalitut-tools-0.1.6.zip
