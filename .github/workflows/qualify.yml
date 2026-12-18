@@ -1,0 +1,25 @@
+name: Qualify plugin
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and regression tests
+        run: |
+          php -l plugin/kalitut-tools/kalitut-tools.php
+          for f in plugin/kalitut-tools/assets/*.js; do node --check "$f"; done
+          node tests/smoke.cjs
+      - name: Package candidate
+        run: |
+          cp /usr/share/common-licenses/GPL-2 plugin/kalitut-tools/COPYING
+          cp DATA-LICENSE.md SOURCES.md plugin/kalitut-tools/
+          cd plugin
+          zip -r ../kalitut-tools-0.1.6.zip kalitut-tools
+          unzip -t ../kalitut-tools-0.1.6.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kalitut-tools-0.1.6-candidate
+          path: kalitut-tools-0.1.6.zip
