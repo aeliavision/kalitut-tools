@@ -6,4 +6,4 @@ Attribution: KaliTut, https://kalitut.com/tools/.
 
 Third-party material and rights are excluded from this grant. Linked sources retain their own terms. No independent hardware testing or warranty is implied.
 
-Original WordPress plugin code is intended for GPL-2.0-or-later distribution after separate source review; no plugin code is included in this dataset publication.
+The companion repository also contains original WordPress plugin code, distributed separately under GPL-2.0-or-later. This dataset license does not change the code license or grant third-party rights.
