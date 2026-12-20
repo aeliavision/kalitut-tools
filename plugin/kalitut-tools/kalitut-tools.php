@@ -2,7 +2,9 @@
 /**
  * Plugin Name: KaliTut Tools
  * Description: Lightweight, local-only interactive troubleshooting resources for KaliTut.
- * Version: 0.1.6
+ * Version: 0.2.0
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Author: KaliTut
  * Requires PHP: 8.0
  */
