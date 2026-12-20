@@ -1,4 +1,3 @@
-/* SPDX-License-Identifier: GPL-2.0-or-later */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.KaliTutCIDR=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
 function parse(ip){const p=ip.split('.');if(p.length!==4||p.some(x=>!/^(0|[1-9][0-9]{0,2})$/.test(x)||Number(x)>255))throw new Error('Enter a valid IPv4 address, without leading zeroes.');return p.reduce((n,x)=>n*256+Number(x),0);}
