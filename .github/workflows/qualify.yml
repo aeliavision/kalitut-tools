@@ -12,16 +12,6 @@ jobs:
           php -l plugin/kalitut-tools/kalitut-tools.php
           for f in plugin/kalitut-tools/assets/*.js; do node --check "$f"; done
           node tests/smoke.cjs
-      - name: Isolated WordPress integration
-        run: |
-          docker network create kt-test
-          docker run -d --name kt-db --network kt-test -e MARIADB_ROOT_PASSWORD=test-only -e MARIADB_DATABASE=wordpress mariadb:11
-          docker run -d --name kt-wp --network kt-test -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:php8.3-apache
-          for i in $(seq 1 60); do docker exec kt-wp test -f /var/www/html/wp-settings.php && docker exec kt-db mariadb-admin ping -ptest-only --silent && break; sleep 2; done
-          docker cp plugin/kalitut-tools kt-wp:/var/www/html/wp-content/plugins/
-          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp core install --url=http://kt-wp --title=Test --admin_user=admin --admin_password=test-only-password --admin_email=test@example.invalid --skip-email
-          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp plugin activate kalitut-tools
-          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp eval 'foreach (["kalitut_apt_diagnostic","kalitut_cidr_calculator","kalitut_pi_pinout","kalitut_wifi_directory","kalitut_chmod_calculator","kalitut_crontab_generator","kalitut_ssh_diagnostic","kalitut_pi_boot_diagnostic","kalitut_subnetting_trainer","kalitut_nginx_generator","kalitut_compose_generator","kalitut_wireshark_builder","kalitut_ufw_generator","kalitut_command_explorer","kalitut_systemd_generator","kalitut_hardening_checklist","kalitut_disk_analyzer","kalitut_kali_usb_assistant","kalitut_lab_calculator","kalitut_umask_calculator","kalitut_port_reference","kalitut_fstab_generator","kalitut_base_converter","kalitut_checksum_calculator"] as $s) { if (!shortcode_exists($s) || do_shortcode("[".$s."]")==="[".$s."]") exit(1); echo $s." OK\n"; }'
       - name: Package candidate
         run: |
           test "$(find plugin/kalitut-tools -type f | wc -l)" -eq 54
@@ -36,6 +26,26 @@ jobs:
           unzip -q kalitut-tools-v0.2.0.zip -d /tmp/kt-package-check
           diff -r plugin/kalitut-tools /tmp/kt-package-check/kalitut-tools
           sha256sum kalitut-tools-v0.2.0.zip > kalitut-tools-v0.2.0.zip.sha256
+      - name: Isolated WordPress integration
+        run: |
+          docker network create kt-test
+          docker run -d --name kt-db --network kt-test -e MARIADB_ROOT_PASSWORD=test-only -e MARIADB_DATABASE=wordpress mariadb:11
+          docker run -d --name kt-wp -p 127.0.0.1:8080:80 --network kt-test -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:php8.3-apache
+          for i in $(seq 1 60); do docker exec kt-wp test -f /var/www/html/wp-settings.php && docker exec kt-db mariadb-admin ping -ptest-only --silent && break; sleep 2; done
+          docker cp kalitut-tools-v0.2.0.zip kt-wp:/var/www/html/kalitut-tools-v0.2.0.zip
+          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp core install --url=http://kt-wp --title=Test --admin_user=admin --admin_password=test-only-password --admin_email=test@example.invalid --skip-email
+          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp plugin install /var/www/html/kalitut-tools-v0.2.0.zip --activate
+          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp eval 'foreach (["kalitut_apt_diagnostic","kalitut_cidr_calculator","kalitut_pi_pinout","kalitut_wifi_directory","kalitut_chmod_calculator","kalitut_crontab_generator","kalitut_ssh_diagnostic","kalitut_pi_boot_diagnostic","kalitut_subnetting_trainer","kalitut_nginx_generator","kalitut_compose_generator","kalitut_wireshark_builder","kalitut_ufw_generator","kalitut_command_explorer","kalitut_systemd_generator","kalitut_hardening_checklist","kalitut_disk_analyzer","kalitut_kali_usb_assistant","kalitut_lab_calculator","kalitut_umask_calculator","kalitut_port_reference","kalitut_fstab_generator","kalitut_base_converter","kalitut_checksum_calculator"] as $s) { if (!shortcode_exists($s) || do_shortcode("[".$s."]")==="[".$s."]") exit(1); echo $s." OK\n"; }'
+      - name: Browser smoke tests
+        run: |
+          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp option update home http://127.0.0.1:8080
+          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp option update siteurl http://127.0.0.1:8080
+          for slug in kalitut_apt_diagnostic kalitut_cidr_calculator kalitut_pi_pinout kalitut_wifi_directory kalitut_chmod_calculator kalitut_crontab_generator kalitut_ssh_diagnostic kalitut_pi_boot_diagnostic kalitut_subnetting_trainer kalitut_nginx_generator kalitut_compose_generator kalitut_wireshark_builder kalitut_ufw_generator kalitut_command_explorer kalitut_systemd_generator kalitut_hardening_checklist kalitut_disk_analyzer kalitut_kali_usb_assistant kalitut_lab_calculator kalitut_umask_calculator kalitut_port_reference kalitut_fstab_generator kalitut_base_converter kalitut_checksum_calculator; do
+            docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp post create --post_type=page --post_status=publish --post_title="$slug" --post_name="$slug" --post_content="[$slug]"
+          done
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          node tests/browser.cjs
       - uses: actions/upload-artifact@v5
         with:
           name: kalitut-tools-v0.2.0-candidate
