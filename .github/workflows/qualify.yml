@@ -1,7 +1,7 @@
 name: Qualify plugin
 on: [push, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
 jobs:
   qualify:
     runs-on: ubuntu-latest
@@ -52,3 +52,13 @@ jobs:
           path: |
             kalitut-tools-v0.2.0.zip
             kalitut-tools-v0.2.0.zip.sha256
+      - name: Publish qualified v0.2.0 once
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.2.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; leaving unchanged."
+          else
+            gh release create v0.2.0 kalitut-tools-v0.2.0.zip kalitut-tools-v0.2.0.zip.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "KaliTut Tools v0.2.0" --notes "24 interactive tools from https://kalitut.com/. Qualified ZIP installation, 4372 regression assertions and 72 Chromium responsive smoke checks. Install the plugin ZIP via WordPress Plugins > Add New > Upload Plugin. Code GPL-2.0-or-later; see bundled data licensing and sources. Wi-Fi records are documentation-based, not lab-tested. Exhaustive browser interactions and cross-browser accessibility testing remain outstanding."
+          fi
