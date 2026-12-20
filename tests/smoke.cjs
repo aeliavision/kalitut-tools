@@ -54,3 +54,34 @@ eq(KTHash.compare('a'.repeat(64),'A'.repeat(64),'SHA-256'),true);
 eq(KTHash.compare('a'.repeat(64),'b'.repeat(64),'SHA-256'),false);
 rejects(()=>KTHash.compare('a','a','SHA-256'));
 console.log(checks+' additional assertions passed');
+
+
+for(const n of ['ssh','piboot','subpractice','nginx','compose','wireshark']) require(root+n+'-core.js');
+const beforeBatch2=checks;
+eq(KTSsh.diagnose('Permission denied')[0].title,'Authentication rejected');
+eq(KTSsh.diagnose('Connection refused')[0].title,'Connection refused');
+eq(KTSsh.diagnose('unrecognized message'),[]);
+eq(KTSsh.diagnose('REMOTE HOST IDENTIFICATION HAS CHANGED')[0].title,'Host identity verification failed');
+eq(KTPiBoot.diagnose('5','media','nvme').length,4);
+eq(KTPiBoot.diagnose('3','unknown','usb'),[]);
+eq(KTPiBoot.diagnose('3','power','usb').length,3);
+for(const level of ['beginner','intermediate','advanced']) {
+ for(let i=0;i<30;i++){const q=KTSubnetPractice.question(level);eq(KTSubnetPractice.check(q,q.answer),true);eq(KTSubnetPractice.check(q,'invalid'),false);}
+}
+eq(KTSubnetPractice.check({kind:'prefix',answer:'24'},'/24'),true);
+const web={host:'example.org',mode:'static',root:'/var/www/html',tls:false};
+eq(KTNginx.generate(web).includes('try_files $uri $uri/ =404;'),true);
+eq(KTNginx.generate({...web,mode:'proxy',upstream:'https://example.org:443'}).includes('proxy_ssl_verify on;'),true);
+rejects(()=>KTNginx.generate({...web,host:'example.org;'}));
+rejects(()=>KTNginx.generate({...web,mode:'proxy',upstream:'http://example.org:0'}));
+const svc={name:'web',image:'nginx:alpine',restart:'no',ports:'8080:80',volumes:'',env:'',depends:''};
+eq(KTCompose.generate([svc]).includes('"8080:80"'),true);
+rejects(()=>KTCompose.generate([svc,svc]));
+rejects(()=>KTCompose.generate([{...svc,ports:'65536:80'}]));
+rejects(()=>KTCompose.generate([{...svc,depends:'db'},{...svc,name:'db',depends:'web'}]));
+const filter={mode:'display',direction:'any',protocol:'tcp',ip:'192.168.1.1',port:'443',flag:'any'};
+eq(KTWireshark.generate(filter),'tcp && ip.addr == 192.168.1.1 && tcp.port == 443');
+eq(KTWireshark.generate({...filter,mode:'capture'}),'tcp and host 192.168.1.1 and port 443');
+rejects(()=>KTWireshark.generate({...filter,mode:'capture',protocol:'dns'}));
+rejects(()=>KTWireshark.generate({...filter,ip:'999.1.1.1'}));
+console.log((checks-beforeBatch2)+' batch 2 assertions passed');
