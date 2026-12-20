@@ -1,7 +1,7 @@
 name: Qualify plugin
 on: [push, workflow_dispatch]
 permissions:
-  contents: write
+  contents: read
 jobs:
   qualify:
     runs-on: ubuntu-latest
@@ -21,24 +21,24 @@ jobs:
           docker cp plugin/kalitut-tools kt-wp:/var/www/html/wp-content/plugins/
           docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp core install --url=http://kt-wp --title=Test --admin_user=admin --admin_password=test-only-password --admin_email=test@example.invalid --skip-email
           docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp plugin activate kalitut-tools
-          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp eval 'foreach (["kalitut_apt_diagnostic","kalitut_cidr_calculator","kalitut_pi_pinout","kalitut_wifi_directory"] as $s) { if (!shortcode_exists($s) || do_shortcode("[".$s."]")==="[".$s."]") exit(1); echo $s." OK\n"; }'
+          docker run --rm --network kt-test --volumes-from kt-wp --user 33:33 -e WORDPRESS_DB_HOST=kt-db -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress wordpress:cli wp eval 'foreach (["kalitut_apt_diagnostic","kalitut_cidr_calculator","kalitut_pi_pinout","kalitut_wifi_directory","kalitut_chmod_calculator","kalitut_crontab_generator","kalitut_ssh_diagnostic","kalitut_pi_boot_diagnostic","kalitut_subnetting_trainer","kalitut_nginx_generator","kalitut_compose_generator","kalitut_wireshark_builder","kalitut_ufw_generator","kalitut_command_explorer","kalitut_systemd_generator","kalitut_hardening_checklist","kalitut_disk_analyzer","kalitut_kali_usb_assistant","kalitut_lab_calculator","kalitut_umask_calculator","kalitut_port_reference","kalitut_fstab_generator","kalitut_base_converter","kalitut_checksum_calculator"] as $s) { if (!shortcode_exists($s) || do_shortcode("[".$s."]")==="[".$s."]") exit(1); echo $s." OK\n"; }'
       - name: Package candidate
         run: |
-          cp /usr/share/common-licenses/GPL-2 plugin/kalitut-tools/COPYING
-          cp DATA-LICENSE.md SOURCES.md plugin/kalitut-tools/
+          test "$(find plugin/kalitut-tools -type f | wc -l)" -eq 54
+          grep -q 'Version: 0.2.0' plugin/kalitut-tools/kalitut-tools.php
+          for f in LICENSE.txt DATA-LICENSE.md SOURCES.md README.md; do test -s "plugin/kalitut-tools/$f"; done
+          git ls-files plugin/kalitut-tools | while IFS= read -r f; do test "$(git hash-object "$f")" = "$(git rev-parse "HEAD:$f")" || exit 1; done
           cd plugin
-          zip -r ../kalitut-tools-0.1.6.zip kalitut-tools
-          unzip -t ../kalitut-tools-0.1.6.zip
+          zip -r ../kalitut-tools-v0.2.0.zip kalitut-tools
+          cd ..
+          unzip -t kalitut-tools-v0.2.0.zip
+          mkdir -p /tmp/kt-package-check
+          unzip -q kalitut-tools-v0.2.0.zip -d /tmp/kt-package-check
+          diff -r plugin/kalitut-tools /tmp/kt-package-check/kalitut-tools
+          sha256sum kalitut-tools-v0.2.0.zip > kalitut-tools-v0.2.0.zip.sha256
       - uses: actions/upload-artifact@v5
         with:
-          name: kalitut-tools-0.1.6-candidate
-          path: kalitut-tools-0.1.6.zip
-      - name: Publish permanent release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh release view v0.1.6 >/dev/null 2>&1; then
-            echo "Release already exists; preserving immutable asset."
-          else
-            gh release create v0.1.6 kalitut-tools-0.1.6.zip --target "$GITHUB_SHA" --title "KaliTut Tools v0.1.6" --notes "Qualified WordPress plugin with four interactive tools, compact interface, documented datasets and bundled licenses. Hardware records are source-based, not KaliTut lab-tested."
-          fi
+          name: kalitut-tools-v0.2.0-candidate
+          path: |
+            kalitut-tools-v0.2.0.zip
+            kalitut-tools-v0.2.0.zip.sha256
